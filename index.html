@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jelajah Kaltim</title>
+<meta name="description" content="Peta offline 3D Kalimantan Timur: wisata, rute, dan rekam jejak GPS.">
+<meta name="theme-color" content="#0f3d3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/ikon-192.png">
+<link rel="apple-touch-icon" href="ikon/ikon-192.png">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<main id="layar">
+  <div id="peta" aria-label="Peta Kalimantan Timur"></div>
+  <div id="atas">
+    <div id="kotak-cari">
+      <span class="kaca" id="ik-cari"></span>
+      <input id="cari" type="search" placeholder="Cari wisata, kampung, SPBU" autocomplete="off" enterkeyhint="search" aria-label="Cari lokasi">
+      <button id="cari-hapus" class="ikon" aria-label="Hapus pencarian" hidden></button>
+    </div>
+    <div id="chip" role="group" aria-label="Kategori di peta"></div>
+    <div id="hasil" hidden></div>
+  </div>
+  <div id="kanan">
+    <button id="b-3d" aria-pressed="false" aria-label="Tampilan 3D">3D</button>
+    <button id="b-satelit" aria-pressed="false" aria-label="Citra satelit"></button>
+    <button id="b-utara" aria-label="Putar peta ke utara" hidden><i></i></button>
+    <button id="b-lokasi" aria-label="Lokasi saya"></button>
+  </div>
+  <button id="b-rekam"><i></i>Rekam jejak</button>
+  <section id="panel-rekam" hidden aria-label="Perekaman jejak"></section>
+  <section id="lembar" hidden aria-live="polite"></section>
+</main>
+<section id="hal" hidden></section>
+<nav id="tab" aria-label="Menu utama"></nav>
+<div id="toast" role="status"></div>
+<div id="gelap" hidden></div>
+<input id="f-foto" type="file" accept="image/*" capture="environment" hidden>
+<input id="f-impor" type="file" accept=".gpx,.geojson,.json,application/gpx+xml" hidden>
+<div id="muat"><img src="ikon/ikon-192.png" alt="" width="88" height="88"><b>Jelajah Kaltim</b><span id="muat-teks">Membuka peta…</span></div>
+<script src="lib/pmtiles.js"></script>
+<script src="lib/maplibre-contour.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
